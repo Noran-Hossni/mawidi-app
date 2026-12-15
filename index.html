@@ -1,4 +1,10 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mawidi AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#238B83">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Mawidi AI">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -147,4 +153,5 @@ let out;try{const{data,error}=await Promise.race([sb.functions.invoke("chat",{bo
 chat.pop();chat.push({r:"a",...out});render()}
 function me(){return`<div class="pg" style="padding-top:30px;text-align:center"><div class="av" style="width:80px;height:80px;margin:auto;font-size:32px">${E(name()[0])}</div><h2>${E(name())}</h2><p class="mut">${E(U.email)}</p><span class="bd" style="background:var(--soft);color:var(--pr)">حساب تجريبي</span><br><br><button class="btn o" onclick="sb.auth.signOut().then(()=>{U=null;V=null;T='home';render()})">تسجيل الخروج</button></div>`}
 start();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+</body></html>
